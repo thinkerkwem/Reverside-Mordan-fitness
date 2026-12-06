@@ -1,0 +1,50 @@
+StageFitness Lab - Review Questions
+Name: Timothy Kwemoi        Reg. No.: ____________________
+
+1. Three ways of adding CSS
+   - External (<link> to style.css): Advantage: one file styles every page and the browser caches it.
+     Disadvantage: an extra file to download, and the page looks unstyled if the file is missing or the path is wrong.
+   - Internal (<style> in the <head>): Advantage: styles for one page only (e.g. the BMI card) with no extra file.
+     Disadvantage: cannot be shared with other pages, so it must be copied into each page.
+   - Inline (style="..." on one element): Advantage: quick for a true one-off, and it has the highest priority.
+     Disadvantage: mixes content with presentation, cannot be reused, and is hard to change later.
+
+2. The inline background colour wins. Inline styles have higher specificity than a rule in a stylesheet:
+   inline > id > class > element. (When specificity is equal, the rule that comes last wins.)
+
+3. Paths in a CSS file are relative to the CSS file, not to the HTML page. style.css is inside css/, so it must
+   go up one folder (..) before entering images/. index.html is in the project root, so images/hero.jpg is enough.
+
+4. <section> groups related content under its own heading (e.g. "Popular classes"). <article> is content that
+   makes sense on its own (e.g. a class card or a testimonial). <aside> is related but separate content
+   (e.g. the Opening hours box).
+
+5. The Wednesday "Strength Clinic" cell has rowspan="2", so it already occupies Wednesday in the 6:00 PM row.
+   That row therefore needs only 5 <td> cells (plus its <th>), while the 6:00 AM row needs 6.
+
+6. An id is unique on a page (one element only); a class can be used on many elements. menu-toggle is an id
+   because it is a single button that JavaScript must find with getElementById.
+
+7. The label's for must match the input's id so the two are connected. Benefits: clicking the label focuses
+   the input (bigger click target), and screen readers read the label aloud for that input.
+
+8. Radio buttons are grouped by sharing the same name. With different names they would be separate groups,
+   so the user could select all three plans at once, and the form would send three separate values.
+
+9. Browsers run a script as soon as they reach it. At the end of <body> all the elements already exist, so
+   getElementById can find them. In the <head> it would return null. Adding the defer attribute
+   (<script src="js/main.js" defer>) makes it safe to load in the head.
+
+10. main.js is shared by every page, but the greeting element only exists on the Home page. Without the check,
+    getElementById would return null on other pages and the script would throw an error.
+
+11. The value of an input is always text. parseFloat() converts it to a number so we can calculate with it.
+    NaN means "Not a Number": the result when the text cannot be converted (e.g. an empty box).
+
+12. event.preventDefault() cancels the browser's default action, which is to send the form and reload the page.
+    If it is removed, the page reloads on submit, the form empties, and the thank-you message or BMI result is
+    lost almost immediately.
+
+13. classList.toggle("open") adds the class "open" to the nav list if it is missing and removes it if it is
+    present. On small screens the CSS hides .nav-links (display: none) and shows .nav-links.open
+    (display: flex), so each click on the Menu button shows or hides the links.
